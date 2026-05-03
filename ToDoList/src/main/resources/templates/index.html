@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Todo App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .task {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pending {
+            background: #ffe6e6;
+        }
+
+        .completed {
+            background: #e6ffe6;
+            text-decoration: line-through;
+        }
+
+        .actions button {
+            margin-left: 5px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📝 Todo List</h2>
+
+    <!-- 🔹 ADD TASK -->
+    <form th:action="@{/add}" method="post">
+        <input type="text" name="title" placeholder="Enter task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- 🔹 PENDING TASKS -->
+    <div class="section">
+        <h3>Pending Tasks</h3>
+
+        <div th:each="task : ${tasks}" th:if="${!task.completed}"
+             class="task pending">
+
+            <span th:text="${task.title}"></span>
+
+            <div class="actions">
+
+                <!-- Complete -->
+                <a th:href="@{/complete/{id}(id=${task.id})}">
+                    <button>✔</button>
+                </a>
+
+                <!-- Edit -->
+                <a th:href="@{/edit/{id}(id=${task.id})}">
+                    <button>Edit</button>
+                </a>
+
+                <!-- Delete -->
+                <a th:href="@{/delete/{id}(id=${task.id})}">
+                    <button>Delete</button>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 COMPLETED TASKS -->
+    <div class="section">
+        <h3>Completed Tasks</h3>
+
+        <div th:each="task : ${tasks}" th:if="${task.completed}"
+             class="task completed">
+
+            <span th:text="${task.title}"></span>
+
+            <div class="actions">
+
+                <!-- Undo -->
+                <a th:href="@{/undo/{id}(id=${task.id})}">
+                    <button>↩</button>
+                </a>
+
+                <!-- Delete -->
+                <a th:href="@{/delete/{id}(id=${task.id})}">
+                    <button>Delete</button>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

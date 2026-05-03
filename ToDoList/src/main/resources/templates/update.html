@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+
+<h2>Edit Task</h2>
+
+<form th:action="@{/update}" th:object="${task}" method="post">
+
+    <!-- Hidden ID (VERY IMPORTANT) -->
+    <input type="hidden" th:field="*{id}" />
+
+    <!-- Title (pre-filled automatically) -->
+    <input type="text" th:field="*{title}" />
+
+    <!-- Keep completed state -->
+    <input type="hidden" th:field="*{completed}" />
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>
